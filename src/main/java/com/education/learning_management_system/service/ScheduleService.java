@@ -47,8 +47,7 @@ public class ScheduleService {
     }
 
     public Page<ScheduleResponseDto> getAll(Pageable pageable) {
-        return scheduleRepository.findAll(pageable)
-                .map(scheduleMapper::toResponseDto);
+        return scheduleMapper.toResponseDtoPage(scheduleRepository.findAllWithDetailsBy(pageable));
     }
 
     @Transactional
@@ -67,10 +66,8 @@ public class ScheduleService {
         }
         scheduleRepository.deleteById(id);
     }
-
     @Transactional
-    @Scheduled(cron = "0 0 3 * * *")
-    public void deleteOldSchedules() {
+    public void deleteAllOlderThan() {
         LocalDateTime oneYearAgo = LocalDateTime.now().minusYears(1);
         int deletedCount = scheduleRepository.deleteAllOlderThan(oneYearAgo);
         log.info("Очистка расписания: удалено {} записей старше {}", deletedCount, oneYearAgo);
@@ -96,7 +93,7 @@ public class ScheduleService {
     }
 
     private Schedule findScheduleOrThrow(Long id) {
-        return scheduleRepository.findById(id)
+        return scheduleRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Запись расписания с id " + id + " не найдена"));
     }
 }

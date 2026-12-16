@@ -13,13 +13,11 @@ import org.springframework.data.repository.query.Param;
 
 public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
 
-    @Override
     @EntityGraph(attributePaths = {"group", "teacher", "course"})
-    Page<Schedule> findAll(Pageable pageable);
+    Page<Schedule> findAllWithDetailsBy(Pageable pageable);
 
-    @Override
     @EntityGraph(attributePaths = {"group", "teacher", "course"})
-    Optional<Schedule> findById(Long id);
+    Optional<Schedule> findWithDetailsById(Long id);
 
     @Modifying
     @Query("DELETE FROM Schedule s WHERE s.endTime < :cutoffDate")

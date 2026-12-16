@@ -35,8 +35,7 @@ public class CourseService {
     }
 
     public Page<CourseResponseDto> getAll(Pageable pageable) {
-        return courseRepository.findAll(pageable)
-                .map(courseMapper::toResponseDto);
+        return courseMapper.toResponseDtoPage(courseRepository.findAllWithTeacherBy(pageable));
     }
 
     @Transactional
@@ -57,7 +56,7 @@ public class CourseService {
     }
 
     private Course findCourseOrThrow(Long id) {
-        return courseRepository.findById(id)
+        return courseRepository.findWithTeacherById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Курс с id " + id + " не найден"));
     }
 

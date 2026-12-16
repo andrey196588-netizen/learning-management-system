@@ -34,8 +34,7 @@ public class GroupService {
     }
 
     public Page<GroupsResponseDto> getAll(Pageable pageable) {
-        return groupRepository.findAll(pageable)
-                .map(groupMapper::toResponseDto);
+        return groupMapper.toResponseDtoPage(groupRepository.findAll(pageable));
     }
 
     @Transactional

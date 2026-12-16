@@ -35,8 +35,7 @@ public class TeacherService {
     }
 
     public Page<TeacherResponseDto> getAll(Pageable pageable) {
-        return teacherRepository.findAll(pageable)
-                .map(teacherMapper::toResponseDto);
+        return teacherMapper.toResponseDtoPage(teacherRepository.findAll(pageable));
     }
 
     @Transactional

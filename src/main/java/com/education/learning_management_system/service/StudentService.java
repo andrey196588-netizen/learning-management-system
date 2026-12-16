@@ -39,12 +39,12 @@ public class StudentService {
     }
 
     public StudentResponseDto getById(Long id) {
+
         return studentMapper.toResponseDto(findStudentOrThrow(id));
     }
 
     public Page<StudentResponseDto> getAll(Pageable pageable) {
-        return studentRepository.findAll(pageable)
-                .map(studentMapper::toResponseDto);
+        return studentMapper.toResponseDtoPage(studentRepository.findAllWithGroupsBy(pageable));
     }
 
     @Transactional
@@ -92,7 +92,7 @@ public class StudentService {
     }
 
     private Student findStudentOrThrow(Long id) {
-        return studentRepository.findById(id)
+        return studentRepository.findWithGroupsById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Студент с id " + id + " не найден"));
     }
 }

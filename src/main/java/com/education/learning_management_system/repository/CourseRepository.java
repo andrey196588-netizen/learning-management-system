@@ -9,11 +9,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CourseRepository extends JpaRepository<Course, Long> {
 
-    @Override
     @EntityGraph(attributePaths = {"teacher"})
-    Page<Course> findAll(Pageable pageable);
+    Page<Course> findAllWithTeacherBy(Pageable pageable);
 
-    @Override
     @EntityGraph(attributePaths = {"teacher"})
-    Optional<Course> findById(Long id);
+    Optional<Course> findWithTeacherById(Long id);
 }
